@@ -115,14 +115,14 @@ public class LibroController {
     @PostMapping("/prestar/{isbn}")
     public String prestar(@PathVariable String isbn,
                           RedirectAttributes redirectAttributes) {
-        redirectAttributes.addFlashAttribute("mensaje", "Libro con ISBN " + isbn + " prestado");
         try {
 
-            libroService.prestar(isbn);
-
-            redirectAttributes.addFlashAttribute("libro con "+ isbn + " libro prestado! ;D");
+            Libro libro =  libroService.prestar(isbn);
+            redirectAttributes.addFlashAttribute("mensaje",
+                    "Libro " + libro.getTitulo() + " prestado. Quedan " + libro.getEjemplares());
         } catch (SinEjemplaresException e) {
             throw new SinEjemplaresException(e.getMessage());
+
         }
         return "redirect:/libros";
     }
