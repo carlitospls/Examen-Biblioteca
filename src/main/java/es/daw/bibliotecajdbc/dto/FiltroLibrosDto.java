@@ -19,4 +19,15 @@ public class FiltroLibrosDto {
     @Min(value = 1000, message = "{filtro.anio.rango}")
     @Max(value = 2100, message = "{filtro.anio.rango}")
     private Integer anioHasta;
+
+    private String titulo;
+
+    private boolean soloClasico;
+
+    private String ordenarPor;
+
+    @Min(value = 1, message = "Debe estar entre 1 y 50")
+    @Max(value = 50, message = "Debe estar entre 1 y 50")
+    private Integer mostrar;
+
 }

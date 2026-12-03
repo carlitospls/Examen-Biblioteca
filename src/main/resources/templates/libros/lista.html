@@ -42,7 +42,39 @@
                        th:classappend="${#fields.hasErrors('anioHasta')} ? 'is-invalid'">
                 <div class="invalid-feedback" th:errors="*{anioHasta}">Error</div>
             </div>
-            <div class="col-md-4 d-flex gap-2 text-nowrap" style="padding-top: 2rem;">
+            <div class="col-md-2">
+                <label for="soloClasico" class="form-label">Solo Clasicos</label>
+                <input type="checkbox" inputmode="numeric" th:field="*{soloClasico}" class="form-check-input"
+                       th:classappend="${#fields.hasErrors('soloClasico')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{soloClasico}">Error</div>
+            </div>
+
+
+                <div class="col-md-4">
+                    <label for="ordenarPor" class="form-label">Ordenar por</label>
+                    <select th:field="*{ordenarPor}" class="form-select"
+                            th:classappend="${#fields.hasErrors('ordenarPor')} ? 'is-invalid'">
+                        <option value="titulo">Filtrar por Título</option>
+                        <option value="fecha">Filtrar por fecha</option>
+
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{mostrar}">Error</div>
+                    
+                    <div class="col-md-2">
+                        <label for="mostrar" class="form-label">Mostrar</label>
+                        <input type="text" inputmode="numeric" th:field="*{mostrar}" class="form-control"
+                               th:classappend="${#fields.hasErrors('mostrar')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{mostrar}">Error</div>
+                    </div>
+
+
+                <div class="col-md-4 d-flex gap-2 text-nowrap" style="padding-top: 2rem;">
+                <div class="col-md-2">
+                    <label for="titulo" class="form-label">Titulo</label>
+                    <input type="text" inputmode="numeric" th:field="*{titulo}" class="form-control">
+                </div>
+
+
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-funnel"></i> Filtrar
                 </button>

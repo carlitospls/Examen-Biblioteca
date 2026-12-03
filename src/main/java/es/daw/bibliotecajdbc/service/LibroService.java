@@ -10,6 +10,8 @@ import es.daw.bibliotecajdbc.repository.LibroRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -19,15 +21,24 @@ public class LibroService {
     private final LibroRepository libroRepository;
     private final AutorRepository autorRepository;
 
-
-
     /** Todos los filtros son opcionales. */
     /** Todos los filtros son opcionales: si llega null, ese filtro no se aplica. */
-    public List<Libro> buscar(Integer autorId, Integer anioDesde, Integer anioHasta) {
+    public List<Libro> buscar(Integer autorId, Integer anioDesde, Integer anioHasta, Boolean soloClasico, String titulo, String ordenarPor, Integer mostrar) {
+
+        LocalDate limite = LocalDate.now().minusYears(50);
+
+
+
         return libroRepository.findAll().stream()
                 .filter(l -> autorId == null || l.getAutor().getId().equals(autorId))
                 .filter(l -> anioDesde == null || l.getFechaPublicacion().getYear() >= anioDesde)
                 .filter(l -> anioHasta == null || l.getFechaPublicacion().getYear() <= anioHasta)
+                .filter(l -> !soloClasico || l.getFechaPublicacion().isBefore(limite))
+                .filter(l -> titulo == null || titulo.isBlank() || l.getTitulo().toLowerCase().trim().contains(titulo.toLowerCase().trim()))
+                .sorted("titulo".equalsIgnoreCase(ordenarPor)
+                        ? Comparator.comparing(Libro::getTitulo, String.CASE_INSENSITIVE_ORDER)
+                        : Comparator.comparing(Libro::getFechaPublicacion).reversed())
+                .limit(mostrar == null ? Integer.MAX_VALUE : mostrar)
                 .toList();
     }
 

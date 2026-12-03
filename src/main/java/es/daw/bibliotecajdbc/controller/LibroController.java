@@ -46,13 +46,18 @@ public class LibroController {
 
         Integer desde = filtro.getAnioDesde();
         Integer hasta = filtro.getAnioHasta();
+        boolean soloClasico = filtro.isSoloClasico();
+        String titulo = filtro.getTitulo();
+        String ordenarPor = filtro.getOrdenarPor();
+        Integer mostrar  = filtro.getMostrar();
+
         if (desde != null && hasta != null && hasta < desde) {
             result.rejectValue("anioHasta", "filtro.rango.invalido");
         }
 
         // Con errores no se añade "libros": la vista no muestra la tabla
         if (!result.hasErrors()) {
-            List<LibroDto> libros = libroService.buscar(filtro.getAutorId(), desde, hasta).stream()
+            List<LibroDto> libros = libroService.buscar(filtro.getAutorId(), desde, hasta, soloClasico,titulo, ordenarPor, mostrar).stream()
                     .map(libroMapper::toDto)
                     .toList();
             model.addAttribute("libros", libros);
@@ -121,7 +126,7 @@ public class LibroController {
             redirectAttributes.addFlashAttribute("mensaje",
                     "Libro " + libro.getTitulo() + " prestado. Quedan " + libro.getEjemplares());
         } catch (SinEjemplaresException e) {
-            throw new SinEjemplaresException(e.getMessage());
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
 
         }
         return "redirect:/libros";
