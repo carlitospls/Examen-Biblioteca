@@ -51,4 +51,7 @@ public class AutorService {
         autorRepository.delete(id);
         return numLibros;
     }
+    public List<Autor> estadisticas() {
+        return autorRepository.mostrarEstadisticas();
+    }
 }

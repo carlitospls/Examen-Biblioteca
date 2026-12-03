@@ -95,7 +95,32 @@ public class AutorRepositoryJdbc implements AutorRepository {
         }
     }
 
+
+
     private Autor mapRow(ResultSet rs) throws SQLException {
         return new Autor(rs.getInt("id"), rs.getString("nombre"));
     }
+
+    @Override
+    public List<Autor> mostrarEstadisticas() {
+        String sql = """
+        SELECT a.nombre,
+                COUNT(l.id) AS num_libros,
+                COALESCE(SUM(l.ejemplares), 0) AS total_ejemplares
+        FROM autor a
+        LEFT JOIN libro l ON l.autor_id = a.id
+        GROUP BY a.id, a.nombre
+        ORDER BY a.nombre
+        """;
+        List<Autor> autores = new ArrayList<>();
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                autores.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            throw new AccesoDatosException("Error al listar los autores", e);
+        }
+        return autores;    }
 }

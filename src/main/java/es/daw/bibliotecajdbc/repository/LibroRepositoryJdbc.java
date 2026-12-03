@@ -21,6 +21,7 @@ public class LibroRepositoryJdbc implements LibroRepository {
      * SELECT común a todas las consultas.
      * Los alias a_id y a_nombre evitan la ambigüedad con el id del libro.
      */
+
     private static final String SELECT_BASE = """
             SELECT l.id, l.isbn, l.titulo, l.fecha_publicacion, l.ejemplares,
                    a.id AS a_id, a.nombre AS a_nombre
