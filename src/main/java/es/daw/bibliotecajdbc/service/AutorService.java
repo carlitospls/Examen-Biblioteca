@@ -1,5 +1,6 @@
 package es.daw.bibliotecajdbc.service;
 
+import es.daw.bibliotecajdbc.dto.EstadisticaAutorDto;
 import es.daw.bibliotecajdbc.exception.RecursoNoEncontradoException;
 import es.daw.bibliotecajdbc.model.Autor;
 import es.daw.bibliotecajdbc.repository.AutorRepository;
@@ -51,7 +52,7 @@ public class AutorService {
         autorRepository.delete(id);
         return numLibros;
     }
-    public List<Autor> estadisticas() {
+    public List<EstadisticaAutorDto> estadisticas() {
         return autorRepository.mostrarEstadisticas();
     }
 }

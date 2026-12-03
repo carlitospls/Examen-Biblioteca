@@ -1,5 +1,6 @@
 package es.daw.bibliotecajdbc.repository;
 
+import es.daw.bibliotecajdbc.dto.EstadisticaAutorDto;
 import es.daw.bibliotecajdbc.exception.AccesoDatosException;
 import es.daw.bibliotecajdbc.model.Autor;
 import lombok.RequiredArgsConstructor;
@@ -96,31 +97,35 @@ public class AutorRepositoryJdbc implements AutorRepository {
     }
 
 
-
     private Autor mapRow(ResultSet rs) throws SQLException {
         return new Autor(rs.getInt("id"), rs.getString("nombre"));
     }
 
     @Override
-    public List<Autor> mostrarEstadisticas() {
-        String sql = """
-        SELECT a.nombre,
+    public List<EstadisticaAutorDto> mostrarEstadisticas() {
+        String sql = """ 
+        
+                SELECT a.nombre,
                 COUNT(l.id) AS num_libros,
                 COALESCE(SUM(l.ejemplares), 0) AS total_ejemplares
         FROM autor a
         LEFT JOIN libro l ON l.autor_id = a.id
         GROUP BY a.id, a.nombre
-        ORDER BY a.nombre
+        ORDER BY a.nombre 
         """;
-        List<Autor> autores = new ArrayList<>();
+        List<EstadisticaAutorDto> estadisticas = new ArrayList<>();
         try (Connection con = dataSource.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                autores.add(mapRow(rs));
+                estadisticas.add(new EstadisticaAutorDto(
+                        rs.getString("nombre"),
+                        rs.getInt("num_libros"),          // los alias del SQL
+                        rs.getInt("total_ejemplares")));
             }
         } catch (SQLException e) {
-            throw new AccesoDatosException("Error al listar los autores", e);
+            throw new AccesoDatosException("Error al obtener las estadísticas", e);
         }
-        return autores;    }
+        return estadisticas;
+    }
 }
