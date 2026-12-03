@@ -15,13 +15,11 @@
             <th>Ejemplares</th>
         </tr>
         </thead>
-        <tbody><tbody>
-    <tr th:each="e : ${estadisticas}">
-        <td th:text="${e.nombre}">Autor</td>
-        <td th:text="${e.numLibros == 0} ? 'Sin libros' : ${e.numLibros}">0</td>
-        <td th:text="${e.totalEjemplares}">0</td>
-    </tr>
-    </tbody>
+        <tbody>
+        <tr th:each="e : ${estadisticas}">
+            <td th:text="${e.nombre}">Autor</td>
+            <td th:text="${e.numLibros == 0} ? 'Sin libros' : ${e.numLibros}">0</td>
+            <td th:text="${e.totalEjemplares}">0</td>
         </tr>
         </tbody>
     </table>
